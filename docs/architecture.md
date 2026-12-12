@@ -10,14 +10,22 @@ enpei/
     enpei_pty_bridge.c
     enpei_resize.c
     enpei_host_main.c      /* example */
+  cmake/Dependencies.cmake   /* FetchContent: Chakai, Kuchi by tag */
   docs/
     threat-model.md
     deploy-openssh.md
   tests/
+    fakes/                   /* pty_fake, chakai_fake */
   examples/remote_counter.c
   CMakeLists.txt
+  CHANGELOG.md
+  Containerfile
+  .gitignore
   README.md
 ```
+
+Dependencies and test tiers: [relations.md](relations.md#requires),
+[development.md](development.md#standalone-mode). Public surface: [contract.md](contract.md).
 
 ---
 
@@ -32,7 +40,8 @@ typedef struct {
 } EnpeiHostConfig;
 
 int enpei_session_run(EnpeiSession *s, const EnpeiHostConfig *cfg);
-/* Bridge fills Kuchi events from PTY; chakai_run or internal loop drives UI */
+/* Bridge fills Kuchi events from PTY; chakai_run or internal loop drives UI
+   (how bytes reach Kuchi is undecided: see contract.md Open items) */
 ```
 
 Apps remain Chakai-pure: no `#ifdef ENPEI` inside widgets.
@@ -56,6 +65,6 @@ Apps remain Chakai-pure: no `#ifdef ENPEI` inside widgets.
 | Topic | Tradeoff |
 |-------|----------|
 | ForceCommand vs embedded SSH | Safety vs distribution convenience |
-| Windows vs Unix first | Matches WinTune vs easier PTY on Unix |
+| Windows vs Unix first | Windows OpenSSH/ConPTY reach vs easier PTY on Unix (Unix first) |
 | Shared Kuchi backend vs fork | One present path vs special cases |
 | Session multiplexing | Power vs complexity / security |

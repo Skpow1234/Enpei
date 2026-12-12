@@ -5,12 +5,13 @@
 | Choice | Recommendation |
 |--------|----------------|
 | Language | **C17** |
-| Build | CMake target `enpei` (static/lib) + example host binary |
+| Build | CMake target `enpei` (exported as `Enpei::enpei`, static lib) + example host binary |
+| Deps | Fetched by git tag via CMake FetchContent (`CHAKAI_TAG`, `KUCHI_TAG`); see [development.md](development.md) and [relations.md](relations.md#requires) |
 | Containers | Podman (Linux gcc image via `Containerfile`); see [development.md](development.md) |
 | SSH | Prefer embedding/bridging a known stack (e.g. host under sshd + ForceCommand, or a vetted C SSH lib) — **decide explicitly in M0 design note** |
-| Test | Integration with local sshd/PTY; resize tests |
-| Phase gate | After Chakai M1 + Kuchi restore solid; ideally after one real local app exists |
-| Platforms | Unix PTY first is often easier; Windows OpenSSH/ConPTY path is a first-class goal if WinTune-family remote matters |
+| Test | Unit tests with fakes (`ctest -L unit`); integration with local sshd/PTY and resize tests (`ctest -L integration`, Linux) |
+| Requires | See [relations.md](relations.md#requires) (and the suggested start in [milestones.md](milestones.md#suggested-start)) |
+| Platforms | Linux/Unix first (PTY is easier); the Windows OpenSSH/ConPTY path is a possible later goal, not a target for the PTY path (test via the Podman image or WSL) |
 
 ### Hosting strategies (pick one for v1)
 

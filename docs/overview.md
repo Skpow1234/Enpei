@@ -14,7 +14,7 @@ the local console, over a PTY, then returns home cleanly.
 A **remote TUI bridge** that:
 
 1. Accepts SSH (or PTY) sessions
-2. Maps PTY input + resize into **Kuchi**-shaped events (or a Kuchi remote backend)
+2. Maps PTY input + resize into **Kuchi**-shaped events (or a Kuchi remote backend; undecided, see [contract.md](contract.md#open-items))
 3. Runs a **Chakai** program for the life of the session
 4. Follows terminal size changes
 5. Handles disconnect / teardown without corrupting the remote PTY state you control
@@ -24,7 +24,10 @@ Auth, keys, and transport security stay in the SSH stack you choose. Enpei is
 the **TUI expedition layer**, not a half-baked SSH server from scratch unless
 you deliberately scope that later.
 
-### In scope (late phase)
+Enpei is an independent repo, consumable by git tag. What it requires from upstream
+(and from which version) is stated in [relations.md](relations.md#requires).
+
+### In scope
 
 | Area | Details |
 |------|---------|
@@ -41,7 +44,7 @@ you deliberately scope that later.
 - Custom crypto
 - Multiplexed complex subsystem marketplace on day one
 - Cloning Wish APIs
-- Shipping Sip-Happens–scale commerce inside Enpei itself
+- Shipping large, commerce-scale apps inside Enpei itself
 
 ---
 
