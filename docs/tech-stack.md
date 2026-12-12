@@ -6,6 +6,7 @@
 |--------|----------------|
 | Language | **C17** |
 | Build | CMake target `enpei` (static/lib) + example host binary |
+| Containers | Podman (Linux gcc image via `Containerfile`); see [development.md](development.md) |
 | SSH | Prefer embedding/bridging a known stack (e.g. host under sshd + ForceCommand, or a vetted C SSH lib) — **decide explicitly in M0 design note** |
 | Test | Integration with local sshd/PTY; resize tests |
 | Phase gate | After Chakai M1 + Kuchi restore solid; ideally after one real local app exists |
