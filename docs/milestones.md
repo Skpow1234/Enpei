@@ -79,3 +79,5 @@ upstream.
 2. Resize updates layout correctly.
 3. Abort/disconnect does not require killing sshd.
 4. No widget code includes Enpei headers.
+
+Features beyond M3: see [roadmap.md](roadmap.md).

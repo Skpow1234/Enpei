@@ -3,8 +3,7 @@
 **遠征** — *expedition*  
 SSH / remote session host for Chakai programs. C17 library (+ optional daemon).
 
-Inspiration (ideas only, not an API clone): **Wish** — SSH apps hosting a
-TUI. **Enpei** is the expedition abroad: your Chakai gathering runs far from
+**Enpei** is the expedition abroad: your Chakai gathering runs far from
 the local console, over a PTY, then returns home cleanly.
 
 ---
@@ -43,7 +42,7 @@ Enpei is an independent repo, consumable by git tag. What it requires from upstr
 - Reimplementing OpenSSH
 - Custom crypto
 - Multiplexed complex subsystem marketplace on day one
-- Cloning Wish APIs
+- Copying another toolkit's API surface
 - Shipping large, commerce-scale apps inside Enpei itself
 
 ---
