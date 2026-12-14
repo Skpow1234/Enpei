@@ -22,3 +22,7 @@
 | **C. Local PTY-only “remote shape” first** | Tests the bridge without SSH | Not a product until A/B |
 
 **Best approach:** start with **C** for the bridge, ship **A** for production v1 unless you have a strong reason to embed.
+
+These strategies describe the **system-sshd path first** (A: the daemon authenticates and runs the forced command; Enpei only
+receives the finished PTY stream); B is the embedded alternative and only applies if Enpei ever hosts the SSH layer itself.
+Informational, not a promise: Kura 0.x also uses the system `sshd` directly and needs nothing from Enpei's library.

@@ -38,6 +38,7 @@ Examples / integration tests only (not linked into the library):
 
 Consumers (informational, not a promise):
   future external apps
+  (Kura: not a consumer in 0.x, see the table below)
 ```
 
 ---
@@ -51,4 +52,5 @@ Consumers (informational, not a promise):
 | **Ishidatami / Toi** | Examples and integration tests only. UI of the hosted demo app |
 | **Todomari** | Informational: prefer disabled/reduced motion over SSH |
 | **Kogatana** | Informational: local one-shot helpers - different product |
+| **Kura** | Informational consumer note, **not a promise**: Kura 0.x uses the system OpenSSH `sshd` (`AuthorizedKeysCommand` plus a forced command) and needs nothing from Enpei. An embedded-server option for Kura is later and TBD; if it is ever pursued, the capabilities it would need are listed in Kura/docs/relations.md and do not constrain Enpei. Enpei's own role is unchanged |
 | **Future external apps** | Informational: potential Enpei consumers later |

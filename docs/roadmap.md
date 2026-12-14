@@ -8,6 +8,7 @@ How to read the tables:
 - **Priority**: P1 = needed for a safe, usable host (target: before v1.0.0), P2 = clearly useful, P3 = nice to have.
 - **Status**: `Planned` = we intend to do it, shape mostly clear; `Idea` = worth keeping, shape or scope not decided.
 - **Hosting strategy** ([tech-stack.md](tech-stack.md#hosting-strategies-pick-one-for-v1)): rows under "Embedded SSH server" only apply if Enpei embeds an SSH server (strategy B). If the system SSH daemon hosts the session (strategy A), it already provides those parts and Enpei only receives the finished PTY stream.
+- Hosting strategies in these docs describe the system-sshd path (A) first. Kura (informational, not a promise) uses the system `sshd` in 0.x and is not a driver for any row below, including the embedded SSH server.
 - Items marked "(M1)" / "(M2)" / "(M3)" are already listed as milestone deliverables; they appear here only so the backlog is complete.
 - "(found in review)" = added while reviewing the docs, not part of the original seed list.
 - Out of scope stays out: Enpei does not implement SSH cryptography itself ([overview.md](overview.md#out-of-scope-early)).

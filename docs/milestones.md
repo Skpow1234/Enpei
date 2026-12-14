@@ -12,6 +12,10 @@
 Dependency details: [relations.md](relations.md#requires). The Kuchi stream backend is an
 open cross-repo item, see [contract.md](contract.md#open-items); it must be decided before M1.
 
+Enpei's M1 role for hosts is unchanged (a Chakai program over a PTY bridge, then the OpenSSH host path in M2).
+Informational, not a promise: Kura 0.x does not use Enpei (it runs behind the system `sshd`), so no Enpei
+milestone waits on or is shaped by Kura.
+
 ### M0 — Design lock (release: v0.1.0)
 **Goal:** Fix the hosting strategy, threat model and session state machine on paper.
 
