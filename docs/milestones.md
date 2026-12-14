@@ -7,7 +7,7 @@
 | M0 - Design lock | v0.1.0 | none |
 | M1 - PTY bridge (local) | v0.2.0 | Chakai >= v0.2.0; Kuchi TBD (stream backend) |
 | M2 - OpenSSH host path | v0.3.0 | Chakai >= v0.2.0; Kuchi TBD (stream backend) |
-| M3 - Production readiness | v0.4.0 | Chakai >= v0.2.0; Kuchi >= v0.3.0 (M2 hardening) plus stream backend TBD |
+| M3 - Production readiness | v0.4.0 | Chakai >= v0.2.0; Kuchi >= v0.4.0 (M2 hardening) plus stream backend TBD |
 
 Dependency details: [relations.md](relations.md#requires). The Kuchi stream backend is an
 open cross-repo item, see [contract.md](contract.md#open-items); it must be decided before M1.
@@ -60,7 +60,7 @@ open cross-repo item, see [contract.md](contract.md#open-items); it must be deci
 
 **Verify:** Idle and max-session limits are exercised by tests; logs contain no input data; CI runs `ctest -L unit` and, where feasible, `-L integration`.
 
-**Requires:** Chakai >= v0.2.0; Kuchi >= v0.3.0 (M2 hardening) plus the stream backend (TBD). Why Kuchi v0.3.0: long-lived, many-session hosting depends on terminal restore hardening (clean teardown after disconnects), which is Kuchi's M2 hardening milestone. Chakai stays at v0.2.0 unless M3 needs more.
+**Requires:** Chakai >= v0.2.0; Kuchi >= v0.4.0 (M2 hardening) plus the stream backend (TBD). Why Kuchi v0.4.0: long-lived, many-session hosting depends on terminal restore hardening (clean teardown after disconnects), which is Kuchi's M2 hardening milestone. Chakai stays at v0.2.0 unless M3 needs more.
 
 ---
 
@@ -68,7 +68,7 @@ open cross-repo item, see [contract.md](contract.md#open-items); it must be deci
 
 Guidance, not a requirement: start Enpei ideally after one real local Chakai app exists,
 so the hosted program is not invented only for the demo. Starting the PTY bridge (M1) once
-Kuchi restore is solid (Kuchi v0.3.0, M2 hardening) avoids chasing teardown bugs that live
+Kuchi restore is solid (Kuchi v0.4.0, M2 hardening) avoids chasing teardown bugs that live
 upstream.
 
 ---
